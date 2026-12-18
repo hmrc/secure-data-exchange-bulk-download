@@ -7,6 +7,7 @@ lazy val microservice = Project(appName, file("."))
   .disablePlugins(sbt.plugins.JUnitXmlReportPlugin)
   .settings(
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
+    dependencyOverrides += "com.rabbitmq" % "amqp-client" % "5.38.0",
     update / evictionWarningOptions := EvictionWarningOptions.default.withWarnScalaVersionEviction(false),
     scalaVersion := "2.13.18",
     scalacOptions ++= Seq("-Xlint", "-Wconf:src=target/.*:s", "-feature")
